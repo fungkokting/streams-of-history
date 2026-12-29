@@ -2,6 +2,10 @@
 
 An interactive wall timeline from 4004 BC to 2026, with 16 parallel streams: the Bible and Church, Egypt, China, Rome, Southeast Asia and more. Modelled on Sebastian C. Adams' Synchronological Chart of 1871, redrawn from scratch.
 
+## Thailand
+
+[Streams of Siam](https://fungkokting.github.io/streams-of-history/thailand/) is a separate timeline of Thai history, kept in the `thailand` folder.
+
 ## Run it
 
 Open `index.html` in a browser. There is no build step and nothing to install. Fonts load from Google Fonts; without a connection the page uses fallback fonts.

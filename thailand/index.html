@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Streams of Siam: a timeline of Thailand</title>
+<meta name="description" content="An interactive timeline of Thailand from prehistory to 2026: kings, prime ministers, wars, scandals and rumours, and how each one shaped the country and its neighbours.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=Chonburi&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#14131f);--ink:light-dark(#1d1b33,#f1eff9);--soft:light-dark(#5b5874,#b3afca);--line:light-dark(#d9d7e4,#37344f);--card:light-dark(#fff,#201e30);--panel:light-dark(#f5f4fa,#1a1828);
+--rulers:#f0b400;--power:#cf2734;--war:#bd560c;--scandal:#7443ad;--people:#c43b74;--trade:#1c8a5a;--faith:#2b7cc0}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.5 Anuphan,"Noto Sans Thai",system-ui,sans-serif;display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) 430px;overflow:hidden}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--faith);outline-offset:2px}
+h1,h2,h3{font-family:Chonburi,Georgia,serif;font-weight:400;line-height:1.15;margin:0;text-wrap:balance}
+[hidden]{display:none!important}
+header{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;padding:10px 18px;border-bottom:1px solid var(--line)}
+h1{font-size:25px}
+.tabs{display:flex;gap:4px}
+.tabs button{border:0;background:none;height:44px;padding:0 12px;border-radius:8px;font-weight:600;color:var(--soft)}
+.tabs button[aria-current=page]{background:var(--ink);color:var(--bg)}
+.find{position:relative;margin-left:auto;flex:0 1 270px}
+.find input{width:100%;height:44px;border:1px solid var(--line);border-radius:8px;background:var(--card);padding:0 14px}
+#hits{position:absolute;z-index:20;right:0;top:48px;width:min(380px,92vw);max-height:60vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:8px;box-shadow:0 12px 30px #0003}
+#hits button{display:flex;gap:12px;width:100%;border:0;background:none;padding:10px 14px;text-align:left}
+#hits button:hover,#hits button:focus{background:var(--panel)}#hits small{flex:none;width:76px;color:var(--soft)}
+main{overflow:hidden;position:relative}
+.view{height:100%;overflow:auto}
+/* stream */
+#stream{display:grid;grid-template-rows:auto minmax(0,1fr)}
+.eras{display:flex;gap:6px;padding:8px 18px;overflow-x:auto;border-bottom:1px solid var(--line);align-items:center;scrollbar-width:thin}
+.eras button{flex:none;height:40px;padding:0 13px;border:1px solid var(--line);background:var(--card);border-radius:20px;font-weight:500;font-size:15px}
+.eras .on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.eras .z{width:40px;padding:0;font-size:20px;line-height:1}
+#sc{overflow:auto;position:relative;cursor:grab;overscroll-behavior:contain}#sc.drag{cursor:grabbing;user-select:none}
+#in{position:relative}
+#axis{position:sticky;top:0;height:34px;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+#axis span{position:absolute;top:6px;font-weight:600;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap;padding-left:6px;border-left:2px solid var(--ink);line-height:20px}
+.lane{position:relative;--c:var(--ink);background:light-dark(color-mix(in srgb,var(--c) 13%,#fff),color-mix(in srgb,var(--c) 22%,#14131f));border-bottom:3px solid var(--bg);transition:height .2s;overflow:clip}
+.lane h2{position:sticky;left:0;display:inline-block;z-index:3;font:700 14px/26px Anuphan,system-ui,sans-serif;background:var(--c);color:#fff;padding:0 12px;border-radius:0 0 8px 0}
+.lane.rulers h2{color:#2b2000}
+.ev{position:absolute;display:flex;align-items:center;gap:8px;height:50px;padding:0 8px 0 0;border:0;border-left:3px solid var(--c);background:var(--card);text-align:left;border-radius:0 7px 7px 0;font-size:14px;line-height:1.2;overflow:hidden}
+.ev:not(.pic){padding-left:9px}
+.ev img{width:54px;height:50px;object-fit:cover;flex:none;background:var(--line)}
+.ev b{display:block;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ev small,.rg small{font-size:12px;color:var(--soft);font-variant-numeric:tabular-nums}
+.rg{position:absolute;height:38px;border:0;background:none;text-align:left;padding:0;font-size:14px;line-height:1.15;white-space:nowrap}
+.rg i{position:absolute;left:0;bottom:0;height:8px;background:var(--c);border-radius:2px;border-right:2px solid var(--bg)}
+.rg b{font-weight:600;position:sticky;left:10px;display:inline-block}
+.ev:hover,.rg:hover b{text-decoration:underline;text-underline-offset:3px}
+.sel{outline:3px solid var(--ink);outline-offset:1px;z-index:2}
+/* reader */
+aside{overflow:auto;background:var(--panel);border-left:1px solid var(--line);overflow-wrap:break-word}
+.photo{position:relative;background:#0d0c16}.photo img{display:block;width:100%;height:240px;object-fit:cover}
+.photo figcaption{background:var(--panel);color:var(--soft);font-size:13px;line-height:1.35;padding:8px 22px 0}figure{margin:0}
+.tx{padding:16px 22px 28px}
+.kind{display:inline-block;background:var(--c);color:#fff;font-weight:700;font-size:13px;line-height:24px;padding:0 10px;border-radius:5px}
+.kind.rulers{color:#2b2000}
+.tx h2{font-size:29px;margin:10px 0 2px}.thai{font-size:18px;color:var(--soft);margin:0}.date{font-weight:600;margin:4px 0 12px}
+.tx p{margin:0 0 12px}.tx h3{font:700 15px/1.3 Anuphan,system-ui,sans-serif;margin:16px 0 3px}
+.rum{border:2px dashed var(--scandal);border-radius:10px;padding:11px 14px;margin:14px 0}.rum h3{margin:0 0 4px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.rum p{margin:0}
+.vd{font-weight:700;color:light-dark(#5c2f92,#cba8f4)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chips button{border:1px solid var(--line);background:var(--card);border-radius:18px;min-height:36px;padding:4px 12px;font-size:14px;font-weight:500;text-align:left}
+.nav{display:flex;gap:8px;margin-top:18px}.nav button{flex:1;min-height:44px;border:1px solid var(--ink);background:none;border-radius:8px;font-weight:600}
+.src{font-size:14px}.src a{display:inline-block;margin-right:14px;padding:3px 0}
+#x{display:none}
+/* lists */
+.doc{padding:28px clamp(18px,4vw,48px) 60px;max-width:1080px}
+.doc>h2{font-size:32px;margin-bottom:8px}.doc>p{max-width:68ch;margin:0 0 18px}.doc section{margin-top:34px}.doc section>h3{font-size:22px;margin-bottom:6px}.doc section>p{max-width:68ch;margin:0 0 10px}
+.filter{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}.filter button{height:40px;border:1px solid var(--line);background:var(--card);border-radius:20px;padding:0 14px;font-weight:500}.filter [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.row{display:grid;grid-template-columns:150px minmax(0,1fr) 150px;gap:4px 18px;width:100%;border:0;border-top:1px solid var(--line);background:none;text-align:left;padding:12px 0}
+.row:hover strong{text-decoration:underline;text-underline-offset:3px}.row time{color:var(--soft);font-variant-numeric:tabular-nums}.row strong{font-weight:700}.row span span{display:block}
+.row.k{grid-template-columns:150px minmax(0,1fr) minmax(0,1fr)}
+dl{margin:0}dl div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;border-top:1px solid var(--line);padding:12px 0}dt{font-weight:700}dd{margin:0;max-width:68ch}
+@media(max-width:860px){
+body{grid-template-columns:minmax(0,1fr)}
+header{padding:8px 14px;gap:6px 12px}h1{font-size:21px}.find{flex:1 1 130px}.tabs{order:3;width:100%;overflow-x:auto}.tabs button{flex:1 0 auto;padding:0 7px;font-size:15px}.tabs{gap:0}
+.eras{padding:8px 14px}
+aside{position:fixed;inset:auto 0 0 0;max-height:78dvh;z-index:30;border:0;border-radius:16px 16px 0 0;box-shadow:0 -10px 40px #0006;transform:translateY(105%);visibility:hidden;transition:transform .25s,visibility .25s}
+aside.open{transform:none;visibility:visible}
+#x{display:grid;place-items:center;position:sticky;top:8px;float:right;margin:8px 8px -52px 0;z-index:3;width:44px;height:44px;border:0;border-radius:50%;background:var(--ink);color:var(--bg);font-size:20px}
+.photo img{height:200px}
+.row,.row.k{grid-template-columns:minmax(0,1fr)}dl div{grid-template-columns:minmax(0,1fr);gap:2px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<header><h1>Streams of Siam</h1>
+<nav class="tabs" aria-label="Views"><button data-v="stream">Timeline</button><button data-v="rulers">Rulers</button><button data-v="rumours">Rumours</button><button data-v="today">Thailand today</button></nav>
+<div class="find"><input id="q" type="search" placeholder="Search a name or year" aria-label="Search a name or year" autocomplete="off"><div id="hits" hidden></div></div></header>
+<main>
+<div class="view" id="stream"><div class="eras" id="eras"></div><div id="sc" tabindex="0" aria-label="Timeline. Scroll sideways through time."><div id="in"><div id="axis" aria-hidden="true"></div><div id="lanes"></div></div></div></div>
+<div class="view" id="rulers" hidden></div><div class="view" id="rumours" hidden></div><div class="view" id="today" hidden></div>
+</main>
+<aside id="rd" aria-label="Details"><button id="x" aria-label="Close details">✕</button><div id="card" aria-live="polite"></div></aside>
+<script src="photos.js"></script><script src="rulers.js"></script><script src="events.js"></script><script src="app.js"></script>
+</body></html>
