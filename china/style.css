@@ -70,7 +70,7 @@ h1{font-size:clamp(36px,6vw,64px)}.head p{margin:0}
 #bells .hit svg{animation:sw .5s}@keyframes sw{30%{transform:rotate(3deg)}60%{transform:rotate(-2deg)}}
 #uni svg,#mapsvg svg{display:block;width:100%}#uni svg{background:#5d6f78}
 #pan{position:relative;margin-inline:calc(-1*clamp(18px,3vw,34px));background:#c9a873;cursor:grab}#pan .in{position:relative;display:flex;width:max-content;height:clamp(300px,52vw,520px)}
-#pan img{height:100%;width:auto;max-width:none}
+#pan img+img{border-left:10px solid #8fb3a4}#pan img{height:100%;width:auto;max-width:none}
 #pan .dot{position:absolute;width:44px;height:44px;min-height:0;margin:-22px;border-radius:50%;border:3px solid #fff;background:#a3201bcc;color:#fff;font-weight:700;padding:0;display:grid;place-items:center}
 #pan .dot.on{background:#fff;color:#a3201b;border-color:#a3201b}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}

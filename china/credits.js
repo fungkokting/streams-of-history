@@ -147,10 +147,64 @@ const CREDITS = {
 "chiang":{"t": "蔣中正總統玉照.png", "by": "Unknown photographer", "lic": "Attribution", "lurl": "", "page": "https://commons.wikimedia.org/wiki/File:%E8%94%A3%E4%B8%AD%E6%AD%A3%E7%B8%BD%E7%B5%B1%E7%8E%89%E7%85%A7.png", "w": 1, "h": 1},
 "mao":{"t": "Mao Zedong 1950 Portrait (3x4 cropped)(2).jpg", "by": "Chen Zhengqing (1917–1966)", "lic": "Public domain", "lurl": "", "page": "https://commons.wikimedia.org/wiki/File:Mao_Zedong_1950_Portrait_(3x4_cropped)(2).jpg", "w": 1, "h": 1},
 "xi":{"t": "Xi Jinping on 14 December 2026 (cropped).jpg", "by": "Lauren Hurley / No 10 Downing Street (Number 10)", "lic": "OGL 3", "lurl": "http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3", "page": "https://commons.wikimedia.org/wiki/File:Xi_Jinping_on_14_December_2026_(cropped).jpg", "w": 1, "h": 1},
-"qmA":{"t": "Along the River During the Qingming Festival", "by": "Zhang Zeduan", "lic": "Public domain", "lurl": "", "page": "https://commons.wikimedia.org/wiki/File:Alongtheriver_QingMing.jpg", "w": 4, "h": 1}
+"qmA":{"t": "Along the River During the Qingming Festival", "by": "Zhang Zeduan", "lic": "Public domain", "lurl": "", "page": "https://commons.wikimedia.org/wiki/File:Qingming_Festival_2.jpg", "w": 4, "h": 1}
 };
 const GLYPHS = ["雨", "鳥", "人", "日", "魚", "山", "馬", "車", "水", "虎", "月", "龍"];
 const QM = {
- "tiles": [],
- "stops": []
+ "tiles": [
+  {
+   "f": "qm-gate.webp",
+   "w": 1144,
+   "h": 820
+  },
+  {
+   "f": "qm-river.webp",
+   "w": 1280,
+   "h": 301
+  }
+ ],
+ "stops": [
+  [
+   82.7,
+   57,
+   "A quiet mooring",
+   "The river is the Bian, part of the Grand Canal system. Along its banks boats tie up under the willows."
+  ],
+  [
+   62.4,
+   16,
+   "Eating by the water",
+   "Tiled roofs and open fronts line the bank. Kaifeng was known for its restaurants, and some stayed open all night."
+  ],
+  [
+   48.0,
+   50,
+   "The boats that fed a city",
+   "Big river boats like these brought grain from the south to about a million people in the capital."
+  ],
+  [
+   23.2,
+   60,
+   "A man with a shoulder pole",
+   "Two baskets, one pole. Look around him: a loaded cart, riders and people on foot, all heading to or from the gate."
+  ],
+  [
+   14.3,
+   53,
+   "A camel in the gateway",
+   "One camel is just coming through. It is a sign of trade with the dry north and west."
+  ],
+  [
+   9.9,
+   22,
+   "The gate tower",
+   "The grandest building here, with its painted brackets drawn one by one. Scholars have pointed out that no soldiers seem to be guarding it."
+  ],
+  [
+   2.5,
+   53,
+   "The rest of the caravan",
+   "More camels wait inside the walls, with goods piled up by the building behind them."
+  ]
+ ]
 };

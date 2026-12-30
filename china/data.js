@@ -186,7 +186,7 @@ const ERAS = [
   hook:'Paper money, gunpowder, printing, restaurants open all night: the Song looks oddly modern.',
   story:['The first Song emperor invited his generals to a party and talked them into retiring. From then on scholars ran the country, chosen by exams with names covered so nobody could cheat. Cities boomed. Kaifeng and Hangzhou each held about a million people, with theatres, takeaway food and fire brigades.',
   'In one lifetime the Song printed the first government paper money, wrote down the first formula for gunpowder, and invented movable type. But it was rich more than strong. In 1127 the Jurchen carried off Emperor Huizong, a wonderful painter and a poor ruler, with his whole court. The dynasty went on in the south for 150 years.'],
-  photos:[['gate','The gate at Kaifeng','Camels leave the city in the most famous painting in China. Explore the whole scroll below.'],
+  photos:[['gate','The gate at Kaifeng','Camels leave the city in the most famous painting in China. Look closer below.'],
    ['huizong','Emperor Huizong','He invented his own style of handwriting, collected 6,000 paintings, and died a prisoner in the far north.'],
    ['thousand','A Thousand Li of Rivers and Mountains','Part of a scroll nearly 12 m long, painted in ground malachite and azurite in 1113 by Wang Ximeng, who was about eighteen.'],
    ['ru','Ru ware','Made for only about twenty years. Fewer than a hundred pieces survive. This narcissus bowl is the only one known with no crackle.'],
