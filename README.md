@@ -6,6 +6,10 @@ An interactive wall timeline from 4004 BC to 2026, with 16 parallel streams: the
 
 [Streams of Siam](https://fungkokting.github.io/streams-of-history/thailand/) is a separate timeline of Thai history, kept in the `thailand` folder.
 
+## China
+
+[River of dynasties](https://fungkokting.github.io/streams-of-history/china/) is a separate illustrated history of China, kept in the `china` folder.
+
 ## Run it
 
 Open `index.html` in a browser. There is no build step and nothing to install. Fonts load from Google Fonts; without a connection the page uses fallback fonts.

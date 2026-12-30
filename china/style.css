@@ -1,0 +1,98 @@
+:root{--silk:#dfae52;--ink:#1c1712;--azure:#0b4f8a;--red:#a3201b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+body{margin:0;color-scheme:light;background:var(--silk);color:var(--ink);font:17px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+p{margin:0 0 .8em;max-width:66ch}img{max-width:100%;display:block}
+.wrap{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
+.band{padding-block:clamp(36px,5vw,72px)}.scroll{overflow-x:auto;overscroll-behavior-x:contain}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+/* first screen */
+.head{padding-top:clamp(18px,3vw,36px);display:grid;gap:8px 40px;align-items:end}
+h1{font-size:clamp(36px,6vw,64px)}.head p{margin:0}
+@media(min-width:820px){.head{grid-template-columns:auto 1fr}}
+#river{margin-top:10px;cursor:crosshair}#river svg{display:block}
+#river text{font-family:"Hanken Grotesk",sans-serif;pointer-events:none}#river .zh{font-family:"Ma Shan Zheng","Noto Serif SC",serif}
+#boat{transition:transform .7s cubic-bezier(.3,.7,.3,1)}
+#finder{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;padding-block:14px 22px}
+#yearform{display:flex;gap:8px;align-items:center;font-weight:600}
+#yearform input,#yearform select{height:44px;border:2px solid var(--ink);background:#f6dca0;border-radius:4px;padding:0 10px}
+#yearform button{background:var(--ink);color:#ffe9b8;border:0;border-radius:4px;padding:0 16px;font-weight:700}
+#answer{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#answer button{border:0;border-radius:4px;color:#fff;padding:0 14px;font-weight:600}
+/* chapter bar */
+#bar{position:sticky;top:0;z-index:5;background:var(--ink);color:#f7e6c2;display:flex;align-items:center}
+#clock{flex:none;width:8.2em;padding-left:max(16px,2vw);font-weight:700;font-variant-numeric:tabular-nums}
+#chips{display:flex;scrollbar-width:none}#chips::-webkit-scrollbar{display:none}
+#chips a{flex:none;width:44px;height:52px;display:grid;place-items:center;font:26px/1 "Ma Shan Zheng","Noto Serif SC",serif;color:inherit;text-decoration:none;opacity:.72}
+#chips a.on{opacity:1;box-shadow:inset 0 -4px var(--f);background:var(--c);color:var(--f)}
+/* chapters */
+.era{background:var(--b);color:var(--f);padding-block:clamp(40px,6vw,84px);overflow:clip}
+.top{display:grid;gap:10px 48px}
+.big{font:clamp(130px,26vw,300px)/.92 "Ma Shan Zheng","Noto Serif SC",serif;color:var(--h);margin:0 0 .12em -.04em}
+.era h2{font-size:clamp(32px,4.6vw,52px)}.py{font-size:15px}.when{font-weight:700;color:var(--h);margin:.35em 0}
+.hook{font:clamp(21px,2.4vw,27px)/1.3 "Young Serif",Georgia,serif;margin:0 0 .8em}
+.seat{font-size:15px}
+@media(min-width:900px){.top{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:end}}
+.rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:30px;padding:0 max(16px,calc((100vw - 1240px)/2 + 4vw)) 14px;scroll-padding-inline:max(16px,calc((100vw - 1240px)/2 + 4vw));scrollbar-color:var(--h) transparent}
+.rail figure{flex:none;margin:0;scroll-snap-align:start;width:min-content}
+.rail button{padding:0;border:0;background:none;display:block}
+.rail img{height:clamp(240px,34vw,400px);width:auto;max-width:min(84vw,760px);min-width:210px;object-fit:cover;background:#0003}
+.rail figcaption{padding-top:10px;font-size:15px;line-height:1.45;max-width:52ch}.rail b{display:block;font-size:17px}
+.more{display:grid;gap:30px 48px;margin-top:34px}@media(min-width:900px){.more{grid-template-columns:7fr 5fr}}
+.era h3{font-size:23px;margin-bottom:12px;color:var(--h)}
+.folk{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px 22px}
+.folk li{display:grid;grid-template-columns:60px 1fr;gap:12px;align-items:center;line-height:1.35;font-size:15px}
+.folk b{display:block;font-size:16px}.folk img,.folk i{width:60px;height:60px;border-radius:50%;object-fit:cover}
+.folk i{display:grid;place-items:center;font:normal 32px/1 "Ma Shan Zheng","Noto Serif SC",serif;background:var(--h);color:var(--b)}
+.tang .folk i,.song .folk i,.qing .folk i{color:#fff4e0}
+.facts{margin:0;padding-left:1.1em}.facts li{margin-bottom:.7em}.facts li::marker{color:var(--h)}
+.play{margin-top:36px;padding:clamp(18px,3vw,34px);background:#0000002e}
+.song .play,.qing .play,.tang .play{background:#ffffff4d}
+.play p{margin-bottom:14px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opts button,.btn{border:2px solid currentColor;background:none;border-radius:4px;padding:8px 16px;font-weight:600;text-align:left}
+.opts button[aria-pressed=true]{background:var(--f);color:var(--b)}.opts .yes{background:var(--h);color:var(--b);border-color:var(--h)}
+.tang .opts .yes,.song .opts .yes,.qing .opts .yes{color:#fff4e0}
+.opts button:disabled{cursor:default}.said{margin:16px 0 0;min-height:1.5em}
+.fall{margin:36px 0 0;font:clamp(18px,2vw,22px)/1.4 "Young Serif",Georgia,serif}
+.two{display:grid;gap:24px 40px;align-items:center}@media(min-width:760px){.two{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}}
+/* toys */
+#shell{width:100%;max-width:300px;margin:auto;display:block}#shell .ck{stroke-dasharray:1;stroke-dashoffset:1}#shell.lit .ck{animation:ck .7s forwards ease-out;animation-delay:var(--d)}@keyframes ck{to{stroke-dashoffset:0}}
+.omen{font:60px/1 "Ma Shan Zheng",serif;color:var(--h)}
+#gpick button{width:48px;padding:0;text-align:center;font:26px/1 "Noto Serif SC",serif}
+#gshow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
+#gshow div{background:#f5e6c8;color:#1c1712;text-align:center;padding:12px 6px;font-size:14px;line-height:1.3}
+#gshow img,#gshow span{height:clamp(56px,14vw,120px);margin:0 auto 8px;display:grid;place-items:center;font:clamp(50px,12vw,104px)/1 "Noto Serif SC",serif}
+#bells{display:flex;gap:1.2%;align-items:flex-start;border-top:12px solid #7a2019;max-width:860px}
+#bells button{flex:1;border:0;background:none;padding:0;touch-action:manipulation}#bells svg{width:100%;display:block;transform-origin:50% 0}
+#bells .hit svg{animation:sw .5s}@keyframes sw{30%{transform:rotate(3deg)}60%{transform:rotate(-2deg)}}
+#uni svg,#mapsvg svg{display:block;width:100%}#uni svg{background:#5d6f78}
+#pan{position:relative;margin-inline:calc(-1*clamp(18px,3vw,34px));background:#c9a873;cursor:grab}#pan .in{position:relative;display:flex;width:max-content;height:clamp(300px,52vw,520px)}
+#pan img{height:100%;width:auto;max-width:none}
+#pan .dot{position:absolute;width:44px;height:44px;min-height:0;margin:-22px;border-radius:50%;border:3px solid #fff;background:#a3201bcc;color:#fff;font-weight:700;padding:0;display:grid;place-items:center}
+#pan .dot.on{background:#fff;color:#a3201b;border-color:#a3201b}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+/* map */
+#map h2,#exam h2,footer h2{font-size:clamp(30px,4vw,46px);margin-bottom:14px}
+.mapbox{margin-top:22px;display:grid;gap:24px}@media(min-width:900px){.mapbox{grid-template-columns:3fr 1fr}}
+#mapsvg svg{min-width:640px;background:#3f7f98}
+#mapsvg text,#uni text{font:600 15px "Hanken Grotesk",sans-serif;paint-order:stroke;stroke:#ecca86;stroke-width:4px;stroke-linejoin:round}
+#uni text{font-size:11px;stroke-width:3px}
+#mapctl label{font-weight:700}#seat{width:100%;height:44px;accent-color:var(--red)}
+#seatname b{display:block;font:30px/1.1 "Young Serif",serif}#seatname{min-height:8em}
+#routes{display:flex;flex-wrap:wrap;gap:8px}#routes button{border:2px solid var(--c);color:var(--c);background:none;border-radius:4px;padding:0 14px;font-weight:700}#routes [aria-pressed=true]{background:var(--c);color:#fff}
+/* exam */
+#exam{background:#f7efe0}#paper{border-top:3px solid var(--red);margin-top:22px;padding-top:22px;min-height:430px}
+#paper .two img{max-height:360px;width:100%;object-fit:contain;object-position:left}
+#paper h3{font-size:clamp(22px,2.6vw,30px);margin:6px 0 18px}#paper .opts{flex-direction:column;align-items:stretch;max-width:520px}
+#paper .opts .yes{background:#1f5a4c;border-color:#1f5a4c;color:#fff}#paper .opts .no{background:var(--red);border-color:var(--red);color:#fff}
+.go{background:var(--red);color:#fff;border:0;border-radius:4px;padding:0 22px;font-weight:700}
+.rank{font:clamp(90px,16vw,170px)/1 "Ma Shan Zheng",serif;color:var(--red)}
+footer{background:var(--ink);color:#f3e4c4}summary{cursor:pointer;padding:12px 0;font-weight:700}#credits{font-size:14px;padding-left:1.1em;columns:2 320px;overflow-wrap:anywhere}footer a,#box a{color:inherit}
+#box{border:0;padding:0;margin:auto;max-width:min(96vw,1100px);width:max-content;max-height:96vh;background:#14110d;color:#f6ead2;overflow:auto}
+#box::backdrop{background:#0a0806e0}#bimg{max-height:68vh;margin:auto}#bcap{padding:14px 18px 6px;font-size:16px;max-width:70ch}#bcap b{font-size:19px}#bcap small{display:block;margin-top:8px;font-size:14px}
+#shut{position:absolute;top:8px;right:8px;width:46px;height:46px;border:0;border-radius:50%;background:#14110dd9;color:#fff;font-size:28px;line-height:1}
+.pn{display:flex;gap:10px;padding:8px 18px 18px}.pn button{border:2px solid currentColor;background:none;border-radius:4px;padding:0 16px}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}html{scroll-behavior:auto}}

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>River of dynasties</title>
+<meta name="claude:search" content="An illustrated, interactive history of China from the first farmers to 2026, told as a river that splits and joins as kingdoms rise and fall. Tap any year to see who ruled, read 25 chapters with about 130 photos and paintings, crack an oracle bone, ring ancient bells, explore the Qingming scroll, see each capital on a map, and sit the imperial exam. A Chinese dynasties timeline on gold silk with azurite and vermilion.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@600&family=Young+Serif&family=Hanken+Grotesk:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="top">
+  <div class="wrap head">
+    <h1>River of dynasties</h1>
+    <p>China from its first farmers to the end of 2026. When the country breaks apart the river splits; when someone joins it again, so does the river. Tap any point to see who ruled.</p>
+  </div>
+  <div id="river" class="scroll" tabindex="0" aria-label="River chart of Chinese dynasties. Scrolls sideways."></div>
+  <div class="wrap" id="finder">
+    <form id="yearform"><label for="year">Go to a year</label><input id="year" inputmode="numeric" autocomplete="off" value="1100" size="5"><select id="eraBC" aria-label="BC or AD"><option value="1">AD</option><option value="-1">BC</option></select><button>Show</button></form>
+    <div id="answer" aria-live="polite"></div>
+  </div>
+</header>
+<nav id="bar" aria-label="Chapters"><output id="clock"></output><div id="chips" class="scroll"></div></nav>
+<main id="eras"></main>
+<section id="map" class="wrap band">
+  <h2>Where the capital stood</h2>
+  <p>Drag through the dynasties and watch the centre of power move from the Yellow River plain to the edge of the steppe. Lines join real places; the true routes bend more. Only coast and rivers are drawn, because borders changed with every reign.</p>
+  <div class="mapbox"><div class="scroll" id="mapsvg"></div>
+  <div id="mapctl"><label for="seat">Dynasty</label><input id="seat" type="range" min="0" value="9"><div id="seatname" aria-live="polite"></div><div id="routes"></div></div></div>
+</section>
+<section id="exam" class="band"><div class="wrap">
+  <h2>Sit the imperial exam</h2>
+  <p>For 1,300 years this was the way to the top. Boys studied for decades, and only a tiny share ever passed. You get ten questions, drawn from all the chapters above.</p>
+  <div id="paper"></div></div>
+</section>
+<footer class="band"><div class="wrap">
+  <h2>About the pictures and facts</h2>
+  <p>Photos and paintings come from Wikimedia Commons, shrunk to load quickly. Tap any picture to see its maker and licence. Early dates are approximate, and numbers for ancient armies and disasters are often guesses by the people who wrote them down. Figures for 2025 and 2026 come from China’s National Bureau of Statistics and news reports.</p>
+  <p>More timelines: <a href="../">Streams of history</a> and <a href="../thailand/">Streams of Siam</a>.</p>
+  <details><summary>All picture credits</summary><ul id="credits"></ul></details>
+</div></footer>
+<dialog id="box" aria-label="Picture"><button id="shut" aria-label="Close">×</button><img id="bimg" alt=""><div id="bcap"></div><div class="pn"><button id="prev">Previous</button><button id="next">Next</button></div></dialog>
+<script src="map.js"></script><script src="credits.js"></script><script src="data.js"></script><script src="app.js"></script>
+</body>
+</html>
